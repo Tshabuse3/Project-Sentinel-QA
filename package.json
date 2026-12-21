@@ -15,5 +15,9 @@
     "test:api": "npm test -w api",
     "test:postman": "npm run test:postman -w api",
     "test:mobile": "npm test -w mobile"
+  },
+  "allowScripts": {
+    "appium@3.9.1": true,
+    "esbuild@0.28.2": true
   }
 }
