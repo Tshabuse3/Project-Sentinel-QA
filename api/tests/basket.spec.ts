@@ -2,7 +2,7 @@ import { test, expect, check } from '../src/api';
 
 const APPLE = 'Apple Juice (1000ml)';
 
-test.describe('Basket', { tag: '@risk-basket' }, () => {
+test.describe('Basket', { tag: '@R-WEB-BASKET-01' }, () => {
   test('a new user can read their own (empty) basket', async ({ api }) => {
     const user = await api.newUser();
     const json = await check(await api.getBasket(user), 200, 'basket');

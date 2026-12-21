@@ -2,12 +2,12 @@ import { test, expect } from '../fixtures/test';
 import { BasketPage } from '../pages/BasketPage';
 
 // Setup through the API, test through the UI, confirm server state through the API.
-// TODO: replace @risk-basket with the basket/checkout risk IDs from the risk register in Jira.
+// Risk IDs follow the Jira risk register (see docs/D4.4_Automation_Coverage_Map.md).
 
 const APPLE = 'Apple Juice (1000ml)';
 const BANANA = 'Banana Juice (1000ml)';
 
-test.describe('Basket', { tag: '@risk-basket' }, () => {
+test.describe('Basket', { tag: '@R-WEB-BASKET-01' }, () => {
   test('items added through the API are shown with their quantities', async ({ page, api, session }) => {
     await api.addToBasket(session, APPLE, 2);
     await api.addToBasket(session, BANANA, 1);

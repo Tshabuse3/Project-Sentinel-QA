@@ -1,6 +1,6 @@
 import { test, expect, check } from '../src/api';
 
-test.describe('Registration and login', { tag: '@R-02' }, () => {
+test.describe('Registration and login', { tag: '@R-WEB-LOGIN-01' }, () => {
   test('registering a new customer returns 201 and the user', async ({ api }) => {
     const { email, password } = api.newCredentials();
     const json = await check(await api.register(email, password), 201, 'registeredUser');

@@ -1,7 +1,7 @@
 import { test, expect } from '../src/api';
 
 // Authorization checks: one customer must never see or change another customer's data.
-test.describe('Authorization', { tag: ['@R-08', '@security'] }, () => {
+test.describe('Authorization', { tag: ['@R-WEB-AUTHZ-01', '@security'] }, () => {
   test('user A cannot read user B\'s basket', async ({ api }) => {
     const a = await api.newUser();
     const b = await api.newUser();

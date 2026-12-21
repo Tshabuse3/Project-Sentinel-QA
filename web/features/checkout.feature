@@ -1,4 +1,4 @@
-@risk-checkout
+@R-WEB-CHECKOUT-01
 Feature: Checkout
   As a customer of the URG Web Store
   I want to pay for my basket and get an order confirmation
