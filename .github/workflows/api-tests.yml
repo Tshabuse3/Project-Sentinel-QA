@@ -1,0 +1,54 @@
+name: API tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '19 23 * * *'   # nightly, 01:19 SAST
+  workflow_dispatch:
+
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      juice-shop:
+        image: ${{ vars.JUICE_SHOP_IMAGE || 'bkimminich/juice-shop:latest' }}
+        ports:
+          - 3000:3000
+    defaults:
+      run:
+        working-directory: api
+    env:
+      CI: 'true'
+      BASE_URL: http://localhost:3000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: npm ci -w api
+        working-directory: .
+      - name: Wait for Juice Shop
+        run: |
+          for i in $(seq 1 60); do
+            curl -sf "$BASE_URL/rest/admin/application-version" && exit 0
+            sleep 2
+          done
+          echo "Juice Shop did not start" && exit 1
+      - name: Playwright API suite
+        run: npx playwright test
+      - name: Postman collection (Newman)
+        if: always()
+        run: npm run test:postman
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: api-reports-${{ github.run_number }}
+          path: |
+            api/playwright-report/
+            api/reports/
+          retention-days: 30

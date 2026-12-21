@@ -1,0 +1,7 @@
+ProductSearchTerm	SearchMatchType	SearchInputCase
+Apple	Partial	Uppercase
+Apple	Exact	Lowercase
+UnknownProduct	Partial	Lowercase
+Pineapple	Exact	Uppercase
+Pineapple	Partial	Lowercase
+UnknownProduct	Exact	Uppercase

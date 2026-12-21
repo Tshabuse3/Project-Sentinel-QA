@@ -1,0 +1,66 @@
+<testsuites id="" name="" tests="22" failures="0" skipped="0" errors="0" time="34.571756">
+<testsuite name="tests\access-control.spec.ts" timestamp="2026-12-21T15:22:49.864Z" hostname="chromium" tests="2" failures="0" skipped="0" time="11.17" errors="0">
+<testcase name="guest cannot open the checkout address step" classname="tests\access-control.spec.ts" time="5.584">
+</testcase>
+<testcase name="guest cannot open the administration page" classname="tests\access-control.spec.ts" time="5.586">
+</testcase>
+</testsuite>
+<testsuite name="tests\browser-check.spec.ts" timestamp="2026-12-21T15:22:49.864Z" hostname="chromium" tests="1" failures="0" skipped="0" time="4.33" errors="0">
+<testcase name="should launch the browser and load a page" classname="tests\browser-check.spec.ts" time="4.33">
+<system-out>
+<![CDATA[Browser launched and page loaded successfully.
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="tests\catalogue.spec.ts" timestamp="2026-12-21T15:22:49.864Z" hostname="chromium" tests="3" failures="0" skipped="0" time="23.61" errors="0">
+<testcase name="clicking a product opens its details" classname="tests\catalogue.spec.ts" time="8.795">
+</testcase>
+<testcase name="clearing the search restores the full catalogue" classname="tests\catalogue.spec.ts" time="8.377">
+</testcase>
+<testcase name="search with a single quote does not cause a server error" classname="tests\catalogue.spec.ts" time="6.438">
+</testcase>
+</testsuite>
+<testsuite name="tests\feedback.spec.ts" timestamp="2026-12-21T15:22:49.864Z" hostname="chromium" tests="1" failures="0" skipped="0" time="1.947" errors="0">
+<testcase name="feedback form cannot be submitted when empty" classname="tests\feedback.spec.ts" time="1.947">
+</testcase>
+</testsuite>
+<testsuite name="tests\juice-shop-demo.spec.ts" timestamp="2026-12-21T15:22:49.864Z" hostname="chromium" tests="1" failures="0" skipped="0" time="3.99" errors="0">
+<testcase name="Juice Shop - Complete Visible Test Demonstration" classname="tests\juice-shop-demo.spec.ts" time="3.99">
+</testcase>
+</testsuite>
+<testsuite name="tests\juice-shop.spec.ts" timestamp="2026-12-21T15:22:49.864Z" hostname="chromium" tests="7" failures="0" skipped="0" time="29.221" errors="0">
+<testcase name="should display the Juice Shop product catalogue" classname="tests\juice-shop.spec.ts" time="2.661">
+</testcase>
+<testcase name="should find Apple Juice using product search" classname="tests\juice-shop.spec.ts" time="2.761">
+</testcase>
+<testcase name="should find Pineapple Juice using product search" classname="tests\juice-shop.spec.ts" time="5.756">
+</testcase>
+<testcase name="should display no results for a non-existent product" classname="tests\juice-shop.spec.ts" time="5.867">
+</testcase>
+<testcase name="should find Apple Juice using uppercase search" classname="tests\juice-shop.spec.ts" time="4.801">
+</testcase>
+<testcase name="should find Apple Juice using a partial search term" classname="tests\juice-shop.spec.ts" time="3.465">
+</testcase>
+<testcase name="should handle leading and trailing spaces in search" classname="tests\juice-shop.spec.ts" time="3.91">
+</testcase>
+</testsuite>
+<testsuite name="tests\login.spec.ts" timestamp="2026-12-21T15:22:49.864Z" hostname="chromium" tests="4" failures="0" skipped="0" time="8.161" errors="0">
+<testcase name="login page shows email, password and a Log in button" classname="tests\login.spec.ts" time="1.192">
+</testcase>
+<testcase name="Log in button is disabled when the form is empty" classname="tests\login.spec.ts" time="1.358">
+</testcase>
+<testcase name="unknown account is rejected with an error message" classname="tests\login.spec.ts" time="4.24">
+</testcase>
+<testcase name="registration link opens the registration page" classname="tests\login.spec.ts" time="1.371">
+</testcase>
+</testsuite>
+<testsuite name="tests\registration.spec.ts" timestamp="2026-12-21T15:22:49.864Z" hostname="chromium" tests="3" failures="0" skipped="0" time="7.44" errors="0">
+<testcase name="Register button is disabled when the form is empty" classname="tests\registration.spec.ts" time="3.044">
+</testcase>
+<testcase name="mismatching password confirmation shows an error" classname="tests\registration.spec.ts" time="2.82">
+</testcase>
+<testcase name="password length boundary: 4 characters rejected, 5 accepted" classname="tests\registration.spec.ts" time="1.576">
+</testcase>
+</testsuite>
+</testsuites>

@@ -1,0 +1,3 @@
+ProductSearchTerm: Apple, Pineapple, UnknownProduct
+SearchMatchType: Exact, Partial
+SearchInputCase: Lowercase, Uppercase

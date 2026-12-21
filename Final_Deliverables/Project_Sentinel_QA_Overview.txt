@@ -1,0 +1,409 @@
+# Project Sentinel QA
+### End-to-End Quality Assurance & Test Automation Project
+
+**Project:** Ubuntu Retail Group (URG)  
+**Role:** Independent QA Tester  
+**Project Type:** Software Quality Assurance and Test Automation  
+**Status:** In Progress  
+**Final Deliverable:** QA Go/No-Go Recommendation and Test Demonstration
+
+---
+
+## 1. Project Overview
+
+Project Sentinel QA is an independent Quality Assurance project focused on evaluating the quality, reliability, functionality, usability and performance of Ubuntu Retail Group's retail launch platform.
+
+The project simulates a real-world software testing environment in which a QA Engineer is responsible for independently assessing an application, identifying defects, executing different testing approaches, documenting findings and providing evidence-based recommendations.
+
+The project involves manual testing, exploratory testing, automated testing, API testing, mobile application testing, performance testing and security testing.
+
+The main objective is to identify potential risks before the retail platform is released and provide a defensible Go/No-Go recommendation based on actual testing evidence.
+
+## 2. Project Objectives
+
+The objectives of this project are to:
+
+- Evaluate the functionality of the retail platform against the available client brief and test basis.
+- Identify defects, inconsistencies and unexpected application behaviour.
+- Perform structured manual and exploratory testing.
+- Develop and execute automated test scenarios.
+- Validate application workflows and user interactions.
+- Evaluate mobile application behaviour on Android.
+- Investigate application startup time, CPU activity and memory consumption.
+- Perform API, performance and security testing within the project scope.
+- Record defects, assign priorities and maintain traceable evidence.
+- Produce a final QA report supported by test results and documented findings.
+
+## 3. Testing Scope
+
+The project is organised into several testing workstreams.
+
+| Workstream | Testing area | Current status |
+|---|---|---|
+| WS1 | Manual and exploratory testing | In progress |
+| WS2 | Web UI automation | Planned / in progress |
+| WS3 | API testing | Pending |
+| WS4 | Mobile application testing | Android automation executed |
+| WS5 | Performance testing | Initial measurements collected |
+| WS6 | Security testing | Pending / planned |
+| WS7 | AI-related testing | Optional investigation |
+
+*Workstream status will be updated as testing progresses.*
+
+## 4. Testing Approaches
+
+### 4.1 Functional Testing
+
+Functional testing verifies whether application features behave as expected.
+
+Testing focuses on validating user workflows, application responses, input validation, navigation and transaction processes.
+
+### 4.2 Non-Functional Testing
+
+Non-functional testing evaluates quality characteristics beyond individual feature behaviour.
+
+Areas include:
+
+- Performance and responsiveness.
+- Resource consumption.
+- Reliability and stability.
+- Usability.
+- Security.
+
+### 4.3 Manual Testing
+
+Manual testing is used to execute test scenarios, observe application behaviour and compare actual results against expected results.
+
+### 4.4 Exploratory Testing
+
+Exploratory testing is used to investigate application behaviour beyond predefined test scenarios.
+
+This approach helped identify unexpected product navigation behaviour and application instability in the Android application.
+
+### 4.5 Automated Testing
+
+Automated tests are used to repeatedly validate application workflows, reduce repetitive manual effort and provide consistent execution results.
+
+### 4.6 Regression Testing
+
+Regression testing checks whether existing functionality continues to work after changes or fixes.
+
+---
+
+## 5. Mobile Application Testing – Android
+
+**Application:** Sauce Labs My Demo App  
+**Version:** 2.3.0-27  
+**Package:** `com.saucelabs.mydemoapp.android`
+
+Android mobile testing was performed using an Android emulator and WebdriverIO with Appium.
+
+### 5.1 Automation Environment
+
+| Component | Technology |
+|---|---|
+| Automation framework | WebdriverIO |
+| Mobile automation | Appium |
+| Programming language | TypeScript |
+| Mobile platform | Android |
+| Emulator | Google Pixel 6 AVD |
+| Device architecture | x86_64 |
+| Android version | Android 17 |
+| API level | 37 |
+
+### 5.2 Automated Test Scenarios
+
+The mobile automation suite contains 21 test scenarios covering:
+
+- Displaying product details.
+- Opening product detail screens.
+- Selecting product colours.
+- Adding products to the cart.
+- Increasing and decreasing product quantities.
+- Removing products from the cart.
+- Returning to the product catalogue.
+- Logging in and proceeding through checkout.
+- Validating empty shipping fields.
+- Validating partially completed shipping forms.
+- Entering shipping information.
+- Entering payment information.
+- Reviewing and placing an order.
+- Verifying checkout confirmation.
+- Inspecting multiple products in the cart.
+- Inspecting catalogue product names.
+- Inspecting Backpack colour options.
+- Adding multiple Backpack variants and completing checkout.
+- Preventing checkout with an empty cart.
+
+### 5.3 Latest Automation Execution
+
+**Execution date:** 10 December 2026
+
+| Result | Total |
+|---|---:|
+| Passed | 21 |
+| Failed | 0 |
+| Spec files passed | 1 |
+| Execution time | 1 minute 50.5 seconds |
+
+The latest recorded execution completed successfully.
+
+### 5.4 Screenshot Evidence
+
+Automatic screenshots are captured after test execution using the WebdriverIO test configuration.
+
+Screenshots are stored in the mobile project's screenshot directory.
+
+---
+
+## 6. Exploratory Testing and Defect Investigation
+
+Exploratory testing identified unexpected behaviour in the Android application.
+
+### Finding 1: Incorrect Product Details Displayed
+
+Some catalogue products displayed the Sauce Labs Backpack detail page instead of the selected product.
+
+Affected products included:
+
+- Bike Light.
+- Bolt T-Shirts.
+- Fleece Jackets.
+- Onesie.
+- Test.allTheThings() T-Shirt.
+
+**Expected result:** The selected product's corresponding detail page should open.
+
+**Observed result:** Some products displayed the Backpack detail page instead.
+
+**Proposed severity:** Major.
+
+**Status:** Requires investigation and defect tracking.
+
+### Finding 2: Green Backpack Selection Causes Application Exit
+
+During exploratory testing, selecting the Green Backpack option caused the application to return to the Android home screen.
+
+**Expected result:** The selected Green Backpack product details should remain visible.
+
+**Observed result:** The application returned to the Android home screen.
+
+**Proposed severity:** High.
+
+**Status:** Requires further reproduction and investigation.
+
+These findings are documented separately because their root causes have not yet been established.
+
+---
+
+## 7. Defect Management
+
+Jira is used to manage testing activities, record defects and track investigation progress.
+
+The defect management process includes:
+
+1. Identifying unexpected application behaviour.
+2. Reproducing the issue.
+3. Recording expected and actual results.
+4. Assigning severity and priority.
+5. Attaching supporting screenshots and evidence.
+6. Tracking the defect through its lifecycle.
+7. Retesting after a fix becomes available.
+
+The objective is to maintain traceability between test execution, defects and supporting evidence.
+
+---
+
+## 8. Mobile Performance Testing
+
+Mobile performance measurements were collected using Android Debug Bridge (ADB) and Simpleperf.
+
+The investigation focused on:
+
+- Application startup time.
+- CPU activity.
+- Memory consumption.
+
+### 8.1 Test Environment
+
+| Item | Details |
+|---|---|
+| Emulator | Google Pixel 6 AVD |
+| Device model | sdk_gphone64_x86_64 |
+| Operating system | Android 17 |
+| API level | 37 |
+| Architecture | x86_64 |
+| Security patch | 5 August 2026 |
+| Application | Sauce Labs My Demo App |
+| CPU profiling | Simpleperf |
+| Device communication | ADB |
+
+### 8.2 Startup Measurements
+
+Three recoverable cold-start measurements:
+
+| Run | Startup time |
+|---|---:|
+| 1 | 3,004 ms |
+| 2 | 1,948 ms |
+| 3 | 1,457 ms |
+
+**Average startup time:** 2,136.33 ms.
+
+Seven additional readings still need to be recovered to complete the planned ten-run measurement set.
+
+### 8.3 CPU Measurements
+
+CPU measurements were collected over two ten-second periods.
+
+| Metric | Initial / Idle | Active Interaction |
+|---|---:|---:|
+| Task-clock | 3.49 ms | 2,250.97 ms |
+| CPUs used | 0.000349 | 0.225058 |
+| Context switches | 25 | 1,395 |
+| Page faults | 2 | 35,554 |
+| Duration | 10.01 sec | 10.00 sec |
+
+**Observation:** The active interaction sample recorded higher CPU activity than the initial sample.
+
+### 8.4 Memory Measurements
+
+Memory measurements were collected at three observation points.
+
+| Measurement | Total PSS |
+|---|---:|
+| Initial | 161,818 KB |
+| Second | 241,039 KB |
+| Third | 242,043 KB |
+
+**Observation:** Memory usage increased between the initial and second measurements, followed by a relatively small increase between the second and third measurements.
+
+Three snapshots are not sufficient to conclude that the application has no memory leaks.
+
+### 8.5 Performance Limitations
+
+- Measurements were collected using an emulator rather than a physical device.
+- CPU profiling covered two short observation periods.
+- Memory analysis used three snapshots.
+- Seven startup measurements remain outstanding.
+- The exact NFR-08 acceptance criteria must be confirmed before assessing compliance.
+
+Performance compliance has therefore not yet been established.
+
+---
+
+## 9. Tools and Technologies
+
+The project uses or investigates the following tools and technologies:
+
+| Tool / Technology | Purpose |
+|---|---|
+| WebdriverIO | Automated test execution |
+| Appium | Mobile application automation |
+| TypeScript | Automation scripting |
+| Android Studio Emulator | Android testing environment |
+| ADB | Android device communication and diagnostics |
+| Simpleperf | CPU performance profiling |
+| Jira | Test and defect management |
+| Git | Version control |
+| GitHub | Source code repository |
+| Playwright | Web automation workstream |
+| Postman | API testing workstream |
+| k6 / JMeter | Performance testing investigation |
+| OWASP ZAP | Security testing investigation |
+
+Tools listed under planned workstreams will be updated as implementation and execution are completed.
+
+---
+
+## 10. Repository Structure
+
+The project is organised to separate automation code, evidence and documentation.
+
+```text
+Project-Sentinel-QA/
+│
+├── mobile/
+│   ├── test/
+│   │   └── specs/
+│   ├── screenshots/
+│   ├── wdio.conf.ts
+│   └── package.json
+│
+├── evidence/
+│   └── mobile/
+│       └── performance/
+│           ├── cpu/
+│           ├── memory/
+│           ├── reports/
+│           ├── simpleperf/
+│           └── startup/
+│
+├── README.md
+│
+└── .gitignore
+```
+
+*The repository structure will be expanded as additional testing workstreams are implemented.*
+
+---
+
+## 11. Test Evidence and Documentation
+
+Evidence is retained to support test execution results and reported findings.
+
+Current mobile performance evidence includes:
+
+- Startup measurement screenshots.
+- CPU measurement screenshots.
+- Memory measurement screenshots.
+- Raw Simpleperf output files.
+- Android test environment documentation.
+- Mobile performance measurements report.
+
+The project follows an evidence-based approach: conclusions should be supported by actual test results, screenshots, execution logs or diagnostic output.
+
+---
+
+## 12. Outstanding Work
+
+The following activities remain subject to completion and verification:
+
+- Complete manual and exploratory testing coverage.
+- Continue web UI automation.
+- Implement and execute API testing.
+- Extend mobile testing and investigate identified defects.
+- Complete startup measurement collection.
+- Confirm NFR-08 performance acceptance criteria.
+- Extend performance testing.
+- Conduct security testing within the agreed scope.
+- Configure and verify continuous integration.
+- Complete final test reporting and evidence review.
+- Prepare the final Go/No-Go recommendation and demonstration.
+
+---
+
+## 13. Final QA Assessment
+
+The final release recommendation will be based on:
+
+- Test execution results.
+- Defect severity and outstanding defects.
+- Functional and non-functional testing outcomes.
+- Performance measurements.
+- Security findings.
+- Evidence completeness.
+- Outstanding release risks.
+
+**Final Go/No-Go decision:** Pending completion of the planned testing activities and assessment of outstanding risks.
+
+---
+
+## 14. Author
+
+**Role:** Independent QA Tester  
+**Project:** Project Sentinel QA  
+**Organisation / Test Context:** Ubuntu Retail Group
+
+This repository documents the testing approaches, automation implementation, investigation findings, performance measurements and evidence collected throughout the project.
+
