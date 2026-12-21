@@ -5,11 +5,11 @@
   "main": "index.js",
   "scripts": {
     "test": "bddgen && playwright test",
-    "test:chromium": "bddgen && playwright test --project=chromium",
-    "test:headed": "bddgen && playwright test --project=chromium --headed",
+    "test:chromium": "bddgen && playwright test --project=chromium*",
+    "test:headed": "bddgen && playwright test --project=chromium* --headed",
     "report": "playwright show-report",
     "flakiness": "node scripts/flakiness.js",
-    "test:local": "bddgen && playwright test --project=chromium --project=edge",
+    "test:local": "bddgen && playwright test --project=chromium* --project=edge*",
     "test:docker": "npm --prefix .. run test:web:docker --",
     "bdd": "bddgen"
   },

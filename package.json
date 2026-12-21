@@ -11,7 +11,7 @@
   "scripts": {
     "test": "npm run test:api && npm run test:web",
     "test:web": "npm run test:local -w web",
-    "test:web:docker": "npm run bdd -w web && docker run --rm --ipc=host -v \"%cd%\":/work -w /work/web -e BASE_URL=http://host.docker.internal:3000 mcr.microsoft.com/playwright:v1.66.0-noble npx playwright test --project=firefox --project=webkit",
+    "test:web:docker": "npm run bdd -w web && docker run --rm --ipc=host -v \"%cd%\":/work -w /work/web -e BASE_URL=http://host.docker.internal:3000 mcr.microsoft.com/playwright:v1.66.0-noble npx playwright test --project=firefox* --project=webkit*",
     "test:api": "npm test -w api",
     "test:postman": "npm run test:postman -w api",
     "test:mobile": "npm test -w mobile"
