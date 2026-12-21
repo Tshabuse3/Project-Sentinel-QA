@@ -1,8 +1,25 @@
 import { defineConfig, devices } from '@playwright/test';
 import { existsSync } from 'fs';
+import { defineBddConfig } from 'playwright-bdd';
 
 // ADDED: load local settings from a .env file if it exists (.env is never committed)
 if (existsSync('.env')) process.loadEnvFile('.env');
+
+// BDD layer: Gherkin feature files in features/, step definitions in features/steps/.
+// "bddgen" turns them into Playwright tests in .features-gen/ before each run.
+const bddTestDir = defineBddConfig({
+  features: 'features/**/*.feature',
+  steps: ['features/steps/**/*.ts', 'fixtures/test.ts'],
+  outputDir: '.features-gen',
+});
+
+const browsers = [
+  { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
+  { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
+  { name: 'webkit', use: { ...devices['Desktop Safari'] } },
+  // NFR-10 lists Edge. Uses the installed, Microsoft-signed Edge rather than a downloaded build.
+  { name: 'edge', use: { ...devices['Desktop Edge'], channel: 'msedge' as const } },
+];
 
 export default defineConfig({
   fullyParallel: true,
@@ -32,11 +49,11 @@ export default defineConfig({
     trace: 'retain-on-failure',
   },
 
-  projects: [
-    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
-    { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
-    { name: 'webkit', use: { ...devices['Desktop Safari'] } },
-    // NFR-10 lists Edge. Uses the installed, Microsoft-signed Edge rather than a downloaded build.
-    { name: 'edge', use: { ...devices['Desktop Edge'], channel: 'msedge' } },
-  ],
+  // Each browser has two projects: "<browser>" runs tests/*.spec.ts and "<browser>-bdd" runs the
+  // Gherkin scenarios. playwright-bdd needs its own testDir, so they cannot share one project.
+  // Run both for a browser with a wildcard, e.g. --project="chromium*".
+  projects: browsers.flatMap((b) => [
+    { name: b.name, testDir: 'tests', use: b.use },
+    { name: `${b.name}-bdd`, testDir: bddTestDir, use: b.use },
+  ]),
 });
