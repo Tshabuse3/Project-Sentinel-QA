@@ -57,7 +57,7 @@ jobs:
           echo "Juice Shop did not start" && exit 1
 
       - name: Run tests
-        run: npx playwright test --project=${{ matrix.browser }}
+        run: npx bddgen && npx playwright test --project=${{ matrix.browser }}
 
       - name: Flakiness summary
         if: always()

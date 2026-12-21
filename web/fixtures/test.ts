@@ -1,4 +1,7 @@
-import { test as base, expect } from '@playwright/test';
+import { expect } from '@playwright/test';
+// playwright-bdd's test is Playwright's test plus BDD support, so the same fixtures
+// serve both the .spec.ts tests and the Gherkin scenarios.
+import { test as base } from 'playwright-bdd';
 import { JuiceShopApi, Session } from './api-client';
 import { dismissBanners } from '../utils/banners';
 
