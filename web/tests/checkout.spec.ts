@@ -4,12 +4,12 @@ import { CheckoutPage } from '../pages/CheckoutPage';
 
 // Use case: a registered customer buys products end to end.
 // Setup (user, basket, address, card) is done through the API; the journey is tested through the UI.
-// TODO: replace @risk-checkout with the checkout risk ID, and add the manual test case ID (e.g. @TC-xx).
+// Risk IDs follow the Jira risk register (see docs/D4.4_Automation_Coverage_Map.md).
 
 const APPLE = 'Apple Juice (1000ml)';
 const BANANA = 'Banana Juice (1000ml)';
 
-test.describe('Checkout', { tag: '@risk-checkout' }, () => {
+test.describe('Checkout', { tag: '@R-WEB-CHECKOUT-01' }, () => {
   test('a customer can complete a purchase from basket to order confirmation', async ({ page, api, session }) => {
     await api.addToBasket(session, APPLE, 2);
     await api.addToBasket(session, BANANA, 1);

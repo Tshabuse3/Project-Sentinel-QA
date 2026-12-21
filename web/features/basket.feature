@@ -1,4 +1,4 @@
-@risk-basket
+@R-WEB-BASKET-01
 Feature: Basket
   As a customer of the URG Web Store
   I want my basket to show what I chose and respect the stock limits

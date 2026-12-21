@@ -1,4 +1,4 @@
-@R-08
+@R-WEB-AUTHZ-01
 Feature: Access control
   As URG
   I want pages that need an account to be closed to guests
@@ -14,7 +14,7 @@ Feature: Access control
       | the checkout address step    | /#/address/select  | Please login to view this page   |
       | the administration page      | /#/administration  | not allowed to access this page  |
 
-  @R-02
+  @R-WEB-LOGIN-01
   Scenario: An unknown account cannot log in
     Given I am a guest
     When I log in as "nobody-here@urg-test.example" with password "Wrong-pass-1!"

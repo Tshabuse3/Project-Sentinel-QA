@@ -1,6 +1,6 @@
 import { test, expect, check } from '../src/api';
 
-test.describe('Product search and listing', { tag: '@R-04' }, () => {
+test.describe('Product search and listing', { tag: '@R-WEB-SEARCH-01' }, () => {
   test('search for "apple" returns matching products', async ({ api }) => {
     const json = await check(await api.request.get('/rest/products/search?q=apple'), 200, 'productList');
     expect(json.data.length).toBeGreaterThan(0);
@@ -18,7 +18,7 @@ test.describe('Product search and listing', { tag: '@R-04' }, () => {
     expect(json.data).toEqual([]);
   });
 
-  test('search with a single quote does not cause a server error', { tag: '@R-05' }, async ({ api }) => {
+  test('search with a single quote does not cause a server error', { tag: '@R-WEB-INPUT-01' }, async ({ api }) => {
     const res = await api.request.get(`/rest/products/search?q=${encodeURIComponent("'")}`);
     expect(res.status(), await res.text()).toBeLessThan(500);
   });
@@ -29,7 +29,7 @@ test.describe('Product search and listing', { tag: '@R-04' }, () => {
     expect(json.data.name).toBe('Apple Juice (1000ml)');
   });
 
-  test('responses carry the X-Content-Type-Options security header', { tag: '@R-05' }, async ({ api }) => {
+  test('responses carry the X-Content-Type-Options security header', { tag: '@R-WEB-INPUT-01' }, async ({ api }) => {
     const res = await api.request.get('/rest/products/search?q=');
     expect(res.headers()['x-content-type-options']).toBe('nosniff');
   });
