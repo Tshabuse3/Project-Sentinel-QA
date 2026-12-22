@@ -1,0 +1,40 @@
+name: Security - OWASP ZAP baseline
+
+on:
+  pull_request:
+  schedule:
+    - cron: '41 23 * * *'   # nightly, 01:41 SAST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  zap-baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      juice-shop:
+        image: ${{ vars.JUICE_SHOP_IMAGE || 'bkimminich/juice-shop:latest' }}
+        ports:
+          - 3000:3000
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Wait for Juice Shop
+        run: |
+          for i in $(seq 1 60); do
+            curl -sf http://localhost:3000/rest/admin/application-version && exit 0
+            sleep 2
+          done
+          echo "Juice Shop did not start" && exit 1
+
+      # Passive scan only (no attacks). Alerts are triaged in security/D8.1_Security_Test_Report.md.
+      - name: ZAP baseline scan
+        uses: zaproxy/action-baseline@v0.14.0
+        with:
+          target: http://localhost:3000
+          cmd_options: '-a'
+          allow_issue_writing: false
+          fail_action: false
+          artifact_name: zap-baseline-report
