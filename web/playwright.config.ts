@@ -26,6 +26,9 @@ export default defineConfig({
   // Firefox/WebKit run inside Docker on a laptop, where a cold browser start alone can take 20s+.
   // 60s per test and 10s per assertion leave room for that without hiding real failures.
   timeout: 60_000,
+  // Stop the whole run before the 15-minute GitHub job limit so a hang still produces a report
+  // (see D4.3: run #10 Firefox was cancelled at 15 min with no results).
+  globalTimeout: process.env.CI ? 12 * 60_000 : undefined,
   expect: { timeout: 10_000 },
   workers: 3,
 

@@ -19,6 +19,20 @@ export class BasketPage {
     await expect(this.checkoutButton()).toBeVisible();
   }
 
+  // FLAKY-01 fix: the remove click can land while Angular re-renders the basket table and be lost
+  // (CI run #20, Firefox: no DELETE request was sent). Wait for the server DELETE, and click again
+  // only if it never went out.
+  async removeItem(product: string) {
+    await expect(async () => {
+      const deleted = this.page.waitForResponse(
+        (r) => r.url().includes('/api/BasketItems/') && r.request().method() === 'DELETE',
+        { timeout: 3_000 },
+      );
+      await this.removeButton(product).click();
+      await deleted;
+    }).toPass({ timeout: 15_000 });
+  }
+
   async expectQuantity(product: string, quantity: number) {
     await expect(this.quantityCell(product)).toContainText(new RegExp(`\\b${quantity}\\b`));
   }
