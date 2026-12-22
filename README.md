@@ -83,4 +83,4 @@ CI runs the web and API suites on every pull request, on push to `main` and nigh
 - Screenshots (no video) as evidence. No challenge walkthroughs used.
 
 ## AI use
-An AI assistant (Claude, Anthropic) was used during this project to help write and debug test code, CI workflows and scan plans, analyse results, and draft documentation. Each deliverable carries its own AI-use note. All code was run and all findings were checked against the local systems, Jira and CI results by the tester, who owns the decisions and the Go/No-Go recommendation.
+An AI assistant was used during this project to help write and debug test code, CI workflows and scan plans, analyse results, and draft documentation. Each deliverable carries its own AI-use note. All code was run and all findings were checked against the local systems, Jira and CI results by the tester, who owns the decisions and the Go/No-Go recommendation.

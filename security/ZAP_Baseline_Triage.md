@@ -37,4 +37,4 @@
 
 Limitations: baseline is passive and unauthenticated, so pages behind login (basket, checkout, profile, admin) were not covered. An authenticated scan follows.
 
-> **AI use:** Claude (Anthropic) helped read the ZAP JSON report and draft this triage table. Verdicts were checked against the raw report and the running local instance by the tester.
+> **AI use:** An AI assistant helped read the ZAP JSON report and draft this triage table. Verdicts were checked against the raw report and the running local instance by the tester.
