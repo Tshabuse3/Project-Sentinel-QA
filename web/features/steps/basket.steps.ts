@@ -17,7 +17,7 @@ When('I increase the quantity of {string}', async ({ page }, product: string) =>
 });
 
 When('I remove {string} from my basket', async ({ page }, product: string) => {
-  await new BasketPage(page).removeButton(product).click();
+  await new BasketPage(page).removeItem(product);
 });
 
 Then('my basket shows {int} of {string}', async ({ page }, quantity: number, product: string) => {

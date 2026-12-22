@@ -63,7 +63,7 @@ test.describe('Basket', { tag: '@R-WEB-BASKET-01' }, () => {
 
     const basket = new BasketPage(page);
     await basket.open();
-    await basket.removeButton(APPLE).click();
+    await basket.removeItem(APPLE);
 
     await expect(basket.row(APPLE)).toHaveCount(0);
     await expect(basket.rows()).toHaveCount(1);
