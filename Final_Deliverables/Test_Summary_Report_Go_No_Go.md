@@ -217,4 +217,4 @@ Note: some web and mobile bugs show **Done** in Jira, but there is no fix or re-
 | Review buddy | | | |
 | Mentor / Lead | | | |
 
-> **AI use:** An AI assistant helped compile this summary from the project's own deliverables (D3.1–D8.1), Jira keys and CI data, and drafted the wording. All figures were taken from those documents and test runs; the Go/No-Go decision and severities were reviewed and owned by the tester.
+> **AI use:** AI assistance was used on some parts of the code and drafting; all tests were run, checked and logged by me, and the conclusions are my own.
