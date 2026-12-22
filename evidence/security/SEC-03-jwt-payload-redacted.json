@@ -1,0 +1,29 @@
+{
+  "finding": "SEC-03 – password hash and account data inside the JWT session token",
+  "source": "Login response of a throw-away test user on the LOCAL Juice Shop v20.5.0, 22 Dec 2026 (ZAP API scan setup)",
+  "header": {
+    "typ": "JWT",
+    "alg": "RS256"
+  },
+  "decoded_payload": {
+    "data": {
+      "id": 299,
+      "username": "",
+      "email": "zap1108227621@juice.local",
+      "password": "bd79…c997  [REDACTED – 32 hex chars, MD5 format]",
+      "role": "customer",
+      "deluxeToken": "",
+      "lastLoginIp": "0.0.0.0",
+      "profileImage": "/assets/public/images/uploads/default.svg",
+      "totpSecret": "",
+      "isActive": true,
+      "createdAt": "2026-12-22 12:01:27.256 +00:00",
+      "updatedAt": "2026-12-22 12:01:27.256 +00:00",
+      "deletedAt": null
+    },
+    "bid": 95,
+    "iat": 1797940887
+  },
+  "note": "JWT payloads are only Base64URL-encoded, not encrypted. Anyone holding the token (browser storage, logs, proxies, XSS) can read these fields.",
+  "verification": "MD5 of the test user's own password (set by the tester, throw-away account) equals the 'password' value in the token exactly: the server stores and transmits an UNSALTED MD5 hash."
+}

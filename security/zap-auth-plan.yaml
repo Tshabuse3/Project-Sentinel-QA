@@ -1,0 +1,57 @@
+# ZAP Automation Framework plan – authenticated active scan of the LOCAL Juice Shop only.
+# The bearer token is read from the ZAP_AUTH_TOKEN environment variable at run time;
+# it is never stored in this file or in Git.
+env:
+  contexts:
+    - name: juice-shop-local
+      urls:
+        - http://host.docker.internal:3000
+      includePaths:
+        - "http://host.docker.internal:3000.*"
+  parameters:
+    failOnError: false
+    failOnWarning: false
+    progressToStdout: true
+
+jobs:
+  - type: replacer
+    parameters:
+      deleteAllRules: true
+    rules:
+      - description: auth-header
+        matchType: req_header
+        matchString: Authorization
+        matchRegex: false
+        replacementString: "Bearer ${ZAP_AUTH_TOKEN}"
+
+  - type: spider
+    parameters:
+      context: juice-shop-local
+      maxDuration: 5
+
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 10
+
+  - type: activeScan
+    parameters:
+      context: juice-shop-local
+      maxScanDurationInMins: 30
+      maxRuleDurationInMins: 3
+
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 5
+
+  - type: report
+    parameters:
+      template: traditional-html
+      reportDir: /zap/wrk/evidence/security
+      reportFile: zap-full-auth.html
+      reportTitle: Juice Shop – authenticated ZAP scan (local)
+
+  - type: report
+    parameters:
+      template: traditional-json
+      reportDir: /zap/wrk/evidence/security
+      reportFile: zap-full-auth.json

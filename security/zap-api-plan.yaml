@@ -1,0 +1,60 @@
+# ZAP Automation Framework plan – authenticated ACTIVE scan of the LOCAL Juice Shop API.
+# Attack surface = our own WS3 Postman collection (api/postman). The traditional spider cannot
+# see these endpoints because the Angular SPA calls them from JavaScript.
+# All values below come from environment variables set in the terminal at run time
+# (test users created on the local instance). Nothing secret is stored in this file.
+env:
+  contexts:
+    - name: juice-shop-api
+      urls:
+        - http://host.docker.internal:3000
+      includePaths:
+        - "http://host.docker.internal:3000/rest/.*"
+        - "http://host.docker.internal:3000/api/.*"
+  parameters:
+    failOnError: false
+    failOnWarning: false
+    progressToStdout: true
+
+jobs:
+  - type: replacer
+    parameters:
+      deleteAllRules: true
+    rules:
+      - description: auth-header
+        matchType: req_header
+        matchString: Authorization
+        matchRegex: false
+        replacementString: "Bearer ${ZAP_AUTH_TOKEN}"
+
+  - type: postman
+    parameters:
+      collectionFile: /zap/wrk/api/postman/URG-JuiceShop-API.postman_collection.json
+      variables: "baseUrl=http://host.docker.internal:3000,emailA=${ZAP_EMAIL},passwordA=${ZAP_PW},token=${ZAP_AUTH_TOKEN},bid=${ZAP_BID},appleId=1,itemId=${ZAP_ITEM},emailB=${ZAP_EMAIL_B},passwordB=${ZAP_PW},bidB=${ZAP_BID_B}"
+
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 5
+
+  - type: activeScan
+    parameters:
+      context: juice-shop-api
+      maxScanDurationInMins: 30
+      maxRuleDurationInMins: 3
+
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 5
+
+  - type: report
+    parameters:
+      template: traditional-html
+      reportDir: /zap/wrk/evidence/security
+      reportFile: zap-api-auth.html
+      reportTitle: Juice Shop API – authenticated ZAP active scan (local)
+
+  - type: report
+    parameters:
+      template: traditional-json
+      reportDir: /zap/wrk/evidence/security
+      reportFile: zap-api-auth.json
