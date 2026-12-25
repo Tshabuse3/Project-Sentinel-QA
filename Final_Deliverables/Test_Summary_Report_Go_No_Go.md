@@ -7,6 +7,7 @@
 | Test period | 10 – 22 Dec 2026 |
 | Prepared by | Livhuwani Tshabuse, Graduate QA Tester |
 | Jira | ilabquality.atlassian.net – project TestAuto2 (TES), story **TES-14** |
+| Deep-dive area | **D – Basket** (6 linked defects, incl. the Critical IDOR TES-353 and boundary-value bugs) |
 | Repository | GitHub `Project-Sentinel-QA` (web / api / mobile packages) |
 | Version | 1.0 – 22 Dec 2026 |
 
@@ -25,6 +26,18 @@ The **mobile app** passes its 21 automated tests, but manual testing found **3 o
 **The decision can change to GO** when the conditions in section 8 are met – mainly fixing the SQL injections, the password-hash token and the authorisation gaps, then re-running the security and API suites.
 
 ---
+
+## 1a. Answers to the client's three questions
+
+The client asked: *"Will it work? Will it hold up on launch day? Will it embarrass us, leak customer data or get us fined under POPIA? Give us an honest answer, with evidence, and tell us what you would fix first."*
+
+| Question | Answer | Evidence |
+|---|---|---|
+| **Will it work?** | Mostly — the core journey (browse, search, basket, checkout) works and all 44 manual tests and the automated suites pass. But 26 defects exist: broken features (profile upload, blank pages), invalid basket quantities, and a mobile login that accepts a wrong password. | WS1–WS4, Jira TES-14 |
+| **Will it hold up on launch day?** | Unproven at real load. Fast at 50 users (browse/search p95 < 250 ms), but checkout slows run to run, and the client's forecast needs **200 users** plus spike and soak tests, which were not run. | WS5 / D7.2 |
+| **Will it leak data / risk POPIA?** | Yes — the most serious finding. One customer can read another's basket, and any customer can list all users with their emails. Plus SQL injection in search and login, and a password hash inside the login token. | WS6 / D8.1, TES-353, 354, 382–384 |
+
+**What I would fix first:** (1) the data-access leaks TES-353 and TES-354; (2) the SQL injection TES-382 and TES-383; (3) the password in the token TES-384; then the mobile login, the invalid-order and basket bugs, and the 200-user performance tests. Fix these, re-run the test suites to prove the fixes, and the recommendation can move to GO.
 
 ## 2. Scope and approach
 
