@@ -7,6 +7,7 @@
 | Test period | 10 – 22 Dec 2026 |
 | Prepared by | Livhuwani Tshabuse, Graduate QA Tester |
 | Jira | ilabquality.atlassian.net – project TestAuto2 (TES), story **TES-14** |
+| Deep-dive area | **D – Basket** (6 linked defects, incl. the Critical IDOR TES-353 and boundary-value bugs) |
 | Repository | GitHub `Project-Sentinel-QA` (web / api / mobile packages) |
 | Version | 1.0 – 22 Dec 2026 |
 
@@ -18,13 +19,25 @@
 
 **The URG Web Store should not go live in its current state.**
 
-Functional quality of the main shopping journey is good and the automated suites are stable, but testing found **open High-severity security and access-control defects** that expose customer data and could let an attacker reach the administrator account. Five of the release exit criteria are not met (section 7).
+Functional quality of the main shopping journey is good and the automated suites are stable, but testing found **open Critical and High security and access-control defects** that expose customer data and could let an attacker reach the administrator account. Five of the release exit criteria are not met (section 7).
 
 The **mobile app** passes its 21 automated tests, but manual testing found **3 open High/Highest defects** (TES-103 login accepts invalid credentials, TES-131 and TES-133 app crashes / wrong product navigation), so it is **also NO-GO** until these are fixed and re-tested.
 
 **The decision can change to GO** when the conditions in section 8 are met – mainly fixing the SQL injections, the password-hash token and the authorisation gaps, then re-running the security and API suites.
 
 ---
+
+## 1a. Answers to the client's three questions
+
+The client asked: *"Will it work? Will it hold up on launch day? Will it embarrass us, leak customer data or get us fined under POPIA? Give us an honest answer, with evidence, and tell us what you would fix first."*
+
+| Question | Answer | Evidence |
+|---|---|---|
+| **Will it work?** | Mostly — the core journey (browse, search, basket, checkout) works and all 44 manual tests and the automated suites pass. But 26 defects exist: broken features (profile upload, blank pages), invalid basket quantities, and a mobile login that accepts a wrong password. | WS1–WS4, Jira TES-14 |
+| **Will it hold up on launch day?** | Unproven at real load. Fast at 50 users (browse/search p95 < 250 ms), but checkout slows run to run, and the client's forecast needs **200 users** plus spike and soak tests, which were not run. | WS5 / D7.2 |
+| **Will it leak data / risk POPIA?** | Yes — the most serious finding. One customer can read another's basket, and any customer can list all users with their emails. Plus SQL injection in search and login, and a password hash inside the login token. | WS6 / D8.1, TES-353, 354, 382–384 |
+
+**What I would fix first:** (1) the data-access leaks TES-353 and TES-354; (2) the SQL injection TES-382 and TES-383; (3) the password in the token TES-384; then the mobile login, the invalid-order and basket bugs, and the 200-user performance tests. Fix these, re-run the test suites to prove the fixes, and the recommendation can move to GO.
 
 ## 2. Scope and approach
 
@@ -65,38 +78,40 @@ All security, performance and attack testing ran **only against local instances*
 
 ### 4.1 By workstream and severity (product defects)
 
-| Source | High | Medium | Low | Total | Jira |
-|---|---|---|---|---|---|
-| WS1 Web manual/exploratory | 1 | 4 | 6 | 11 | TES-253 → TES-254…260, 281, 282, 285, 286 |
-| WS3 API | 1 | 4 | 0 | 5 | TES-352 → TES-353, 354, 355, 363, 364 |
-| WS5 Performance | 0 | 2 | 0 | 2 (+2 observations) | TES-368 → TES-369, 370 (obs. 372, 373) |
-| WS6 Security (new) | 3 | 2 | 0 | 5 | TES-382 … 386 |
-| WS4 Mobile | 3 | 0 | 0 | 3 | TES-141 → TES-103, 131, 133 |
-| **Total** | **8** | **12** | **6** | **26** | all linked to TES-14 |
+| Source | Critical | High | Medium | Low | Total | Jira |
+|---|---|---|---|---|---|---|
+| WS1 Web manual/exploratory | 0 | 1 | 4 | 6 | 11 | TES-253 → TES-254…260, 281, 282, 285, 286 |
+| WS3 API | 2 | 1 | 2 | 0 | 5 | TES-352 → TES-353, 354, 355, 363, 364 |
+| WS4 Mobile | 1 | 2 | 0 | 0 | 3 | TES-141 → TES-103, 131, 133 |
+| WS5 Performance | 0 | 0 | 2 | 0 | 2 (+2 observations) | TES-368 → TES-369, 370 (obs. 372, 373) |
+| WS6 Security (new) | 0 | 3 | 2 | 0 | 5 | TES-382 … 386 |
+| **Total** | **3** | **7** | **10** | **6** | **26** | all linked to TES-14 |
 
+Severities follow the source deliverables (D3.3, D5.1, D7.2, D8.1); Jira "Highest" (TES-103) is reported as Critical.
 Test-code issue (not a product defect): FLAKY-01 basket remove synchronisation – **fixed** (D4.3).
 
-### 4.2 Open High-severity defects (release blockers)
+### 4.2 Open Critical and High defects (release blockers)
 
 Note: some web and mobile bugs show **Done** in Jira, but there is no fix or re-test evidence for any of them, so all are treated as **open** for this decision.
 
-| Jira | ID | Defect | Area | Impact |
+| Jira | ID | Severity | Defect | Impact |
 |---|---|---|---|---|
-| TES-382 | SEC-01 | SQL injection in product search | API / DB | Database read/change |
-| TES-383 | SEC-02 | SQL injection in login email | Authentication | Login bypass risk incl. admin |
-| TES-384 | SEC-03 | JWT contains **unsalted MD5 password hash** | Session | Any token leak = password leak |
-| TES-353 | DEF-API-01 / SEC-04 | Customer A can read customer B's basket (IDOR) | Authorisation | Customer data exposure (POPIA risk) |
-| TES-254 | WEB-BUG-001 | Profile picture upload fails, picture lost | Profile | Broken customer feature |
-| TES-103 | MOB-BUG-001 | Mobile app allows login with invalid credentials (**Highest**) | Mobile authentication | Anyone can enter an account area |
-| TES-131 | MOB-BUG-002 | Selecting Green Backpack closes the app | Mobile catalogue | Crash on a product purchase path |
-| TES-133 | MOB-BUG-003 | Wrong product shown / app closes on navigation | Mobile catalogue | Customer buys or sees the wrong item |
+| TES-353 | DEF-API-01 / SEC-04 | **Critical** | Customer A can read customer B's basket (IDOR) | Customer data exposure (POPIA risk) |
+| TES-354 | DEF-API-02 / SEC-07 | **Critical** | Any customer can list all 73 users (email, role, last login IP) | Account enumeration; first step of the admin attack chain |
+| TES-103 | MOB-BUG-001 | **Critical** | Mobile app allows login with invalid credentials | Anyone can enter an account area |
+| TES-382 | SEC-01 | High | SQL injection in product search | Database read/change |
+| TES-383 | SEC-02 | High | SQL injection in login email | Login bypass risk incl. admin |
+| TES-384 | SEC-03 | High | JWT contains unsalted MD5 password hash | Any token leak = password leak |
+| TES-355 | DEF-API-03 | High | Basket accepts quantity −1 | Negative totals / orders |
+| TES-254 | WEB-BUG-001 | High | Profile picture upload fails, picture lost | Broken customer feature |
+| TES-131 | MOB-BUG-002 | High | Selecting Green Backpack closes the app | Crash on a purchase path |
+| TES-133 | MOB-BUG-003 | High | Wrong product shown / app closes on navigation | Wrong item seen or bought |
 
 ### 4.3 Other notable defects
 
 | Jira | Defect | Why it matters |
 |---|---|---|
-| TES-354 | Any customer can list **all 73 users** (email, role, last login IP) | Account enumeration; first step of the admin attack chain |
-| TES-355 / TES-363 | Basket accepts quantity **−1** and **0** | Wrong totals, possible negative orders |
+| TES-363 | Basket accepts quantity **0** | Empty order lines, wrong totals |
 | TES-364 | Duplicate add → **500** with stack trace, SQL, Express version | Information disclosure, crash path |
 | TES-369 | **Withdrawn products can still be ordered** | Selling items no longer offered |
 | TES-370 | **Order placed with an empty basket** | Ghost orders, fulfilment noise |
@@ -115,7 +130,7 @@ Note: some web and mobile bugs show **Done** in Jira, but there is no fix or re-
 | NFR-01/02 at **200 users** | as above | Not tested (brief set 50 users) | ❌ Not proven |
 | NFR-03 Soak 2 h | stable | Not tested | ❌ Not proven |
 | NFR-04 Spike 20 → 400 | recovers | Not tested | ❌ Not proven |
-| Security baseline | no High vulnerabilities | 3 High + 1 High authorisation | ❌ Not met |
+| Security baseline | no High vulnerabilities | 2 Critical (authorisation) + 3 High | ❌ Not met |
 | Cross-browser | Chrome, Firefox, Safari (WebKit), Edge | All 4 pass in CI | ✅ Met |
 | Mobile startup | – (baseline) | Cold start 1.03–1.33 s (emulator) | ℹ️ Baseline recorded |
 
@@ -141,7 +156,7 @@ Note: some web and mobile bugs show **Done** in Jira, but there is no fix or re-
 
 | # | Exit criterion | Result | Met? |
 |---|---|---|---|
-| 1 | No open Critical/High defects | 8 High/Highest open (section 4.2) | ❌ |
+| 1 | No open Critical/High defects | 3 Critical + 7 High open (section 4.2) | ❌ |
 | 2 | ≥ 95 % of planned automated tests pass | Web 100 %, mobile 100 %, API 82 % (5 real defects) | ⚠️ Web/mobile yes, API no |
 | 3 | Automated suite flaky rate < 1 % | 0.04 % over 20 CI runs | ✅ |
 | 4 | Performance NFRs met at required load | Response times met at 50 users; error rate 1.29 %; 200 users not tested | ⚠️ Partly |
@@ -215,4 +230,4 @@ Note: some web and mobile bugs show **Done** in Jira, but there is no fix or re-
 | Review buddy | | | |
 | Mentor / Lead | | | |
 
-> **AI use:** Claude (Anthropic) helped compile this summary from the project's own deliverables (D3.1–D8.1), Jira keys and CI data, and drafted the wording. All figures were taken from those documents and test runs; the Go/No-Go decision and severities were reviewed and owned by the tester.
+> **AI use:** AI assistance was used on some parts of the code and drafting; all tests were run, checked and logged by me, and the conclusions are my own.

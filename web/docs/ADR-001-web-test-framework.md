@@ -63,4 +63,4 @@ URG needs evidence that the web store works on launch day across the supported b
 - **Negative / accepted:** API setup depends on Juice Shop's REST endpoints – if they change, `fixtures/api-client.ts` must be updated (one file). Local Firefox/WebKit runs need Docker Desktop.
 
 ## AI use
-An AI assistant (Claude) helped draft parts of the framework (API fixtures, basket and checkout tests, BDD layer, CI workflow) and this ADR. Every test was run locally against Juice Shop and in CI; failures were investigated and locators corrected against the real page.
+AI assistance was used on some parts of the code and drafting; all tests were run, checked and logged by me, and the conclusions are my own.
