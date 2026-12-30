@@ -33,7 +33,7 @@ The client asked: *"Will it work? Will it hold up on launch day? Will it embarra
 
 | Question | Answer | Evidence |
 |---|---|---|
-| **Will it work?** | Mostly — the core journey (browse, search, basket, checkout) works and all 44 manual tests and the automated suites pass. But 26 defects exist: broken features (profile upload, blank pages), invalid basket quantities, and a mobile login that accepts a wrong password. | WS1–WS4, Jira TES-14 |
+| **Will it work?** | Mostly — the core journey (browse, search, basket, checkout) works and all 44 manual tests and the automated suites pass. But 27 defects exist: broken features (profile upload, blank pages), invalid basket quantities, and a mobile login that accepts a wrong password. | WS1–WS4, Jira TES-14 |
 | **Will it hold up on launch day?** | Unproven at real load. Fast at 50 users (browse/search p95 < 250 ms), but checkout slows run to run, and the client's forecast needs **200 users** plus spike and soak tests, which were not run. | WS5 / D7.2 |
 | **Will it leak data / risk POPIA?** | Yes — the most serious finding. One customer can read another's basket, and any customer can list all users with their emails. Plus SQL injection in search and login, and a password hash inside the login token. | WS6 / D8.1, TES-353, 354, 382–384 |
 
@@ -83,9 +83,9 @@ All security, performance and attack testing ran **only against local instances*
 | WS1 Web manual/exploratory | 0 | 1 | 4 | 6 | 11 | TES-253 → TES-254…260, 281, 282, 285, 286 |
 | WS3 API | 2 | 1 | 2 | 0 | 5 | TES-352 → TES-353, 354, 355, 363, 364 |
 | WS4 Mobile | 1 | 2 | 0 | 0 | 3 | TES-141 → TES-103, 131, 133 |
-| WS5 Performance | 0 | 0 | 2 | 0 | 2 (+2 observations) | TES-368 → TES-369, 370 (obs. 372, 373) |
+| WS5 Performance | 0 | 1 | 2 | 0 | 3 (+4 observations) | TES-368 → TES-369, 370, 1057 (obs. 372, 373, 1058, 1059) |
 | WS6 Security (new) | 0 | 3 | 2 | 0 | 5 | TES-382 … 386 |
-| **Total** | **3** | **7** | **10** | **6** | **26** | all linked to TES-14 |
+| **Total** | **3** | **8** | **10** | **6** | **27** | all linked to TES-14 |
 
 Severities follow the source deliverables (D3.3, D5.1, D7.2, D8.1); Jira "Highest" (TES-103) is reported as Critical.
 Test-code issue (not a product defect): FLAKY-01 basket remove synchronisation – **fixed** (D4.3).
@@ -106,6 +106,7 @@ Note: some web and mobile bugs show **Done** in Jira, but there is no fix or re-
 | TES-254 | WEB-BUG-001 | High | Profile picture upload fails, picture lost | Broken customer feature |
 | TES-131 | MOB-BUG-002 | High | Selecting Green Backpack closes the app | Crash on a purchase path |
 | TES-133 | MOB-BUG-003 | High | Wrong product shown / app closes on navigation | Wrong item seen or bought |
+| TES-1057 | DEF-PERF-03 | High | Error rate climbs to 6.65% under a 1-hour soak (gradual degradation) | Store becomes unreliable over time |
 
 ### 4.3 Other notable defects
 
@@ -145,7 +146,7 @@ Note: some web and mobile bugs show **Done** in Jira, but there is no fix or re-
 | R-SEC-TOKEN | Session token leaks credentials | Medium | High | TES-384 | 🔴 Open – confirmed |
 | R-WEB-CHECKOUT-01 | Invalid orders (empty basket, withdrawn items) | Medium | Medium | TES-369, 370 | 🟠 Open |
 | R-WEB-BASKET-01 | Wrong basket quantities / totals | Medium | Medium | TES-355, 363, 364 | 🟠 Open |
-| R-WEB-PERF-01 | Checkout too slow on launch day | Medium | High | D7.2 (p95 trend, 200 users untested) | 🟠 Partly mitigated |
+| R-WEB-PERF-01 | Checkout too slow on launch day | Medium | High | D7.2 (p95 trend; stress to 200 + 1-hr soak now run — soak: errors climb to 6.65%) | 🟠 Partly mitigated |
 | R-WEB-BROWSER-01 | Breaks in one browser | Low | Medium | 20 CI runs, 4 browsers green | 🟢 Mitigated |
 | R-WEB-SEARCH-01 | Search returns wrong results | Low | Medium | Automated + pairwise tests pass | 🟢 Mitigated (but see SQLi) |
 | R-MOB-01 | Mobile purchase journey fails | Medium | High | 21/21 automated pass, but TES-103/131/133 open | 🔴 Open |
@@ -156,7 +157,7 @@ Note: some web and mobile bugs show **Done** in Jira, but there is no fix or re-
 
 | # | Exit criterion | Result | Met? |
 |---|---|---|---|
-| 1 | No open Critical/High defects | 3 Critical + 7 High open (section 4.2) | ❌ |
+| 1 | No open Critical/High defects | 3 Critical + 8 High open (section 4.2) | ❌ |
 | 2 | ≥ 95 % of planned automated tests pass | Web 100 %, mobile 100 %, API 82 % (5 real defects) | ⚠️ Web/mobile yes, API no |
 | 3 | Automated suite flaky rate < 1 % | 0.04 % over 20 CI runs | ✅ |
 | 4 | Performance NFRs met at required load | Response times met at 50 users; error rate 1.29 %; 200 users not tested | ⚠️ Partly |
