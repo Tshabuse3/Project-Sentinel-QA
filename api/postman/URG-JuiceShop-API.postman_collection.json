@@ -28,14 +28,14 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Response is JSON\", () => pm.response.to.have.header(\"Content-Type\", /application\\/json/));",
+                  "pm.test(\"Response is JSON\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
                   "pm.test(\"Status 201 Created\", () => pm.response.to.have.status(201));",
-                  "const data = pm.response.json().data;",
+                  "const body = pm.response.json().data;",
                   "pm.test(\"Returns the new customer\", () => {",
-                  "  pm.expect(data.email).to.eql(pm.collectionVariables.get('emailA'));",
-                  "  pm.expect(data.role).to.eql('customer');",
+                  "  pm.expect(body.email).to.eql(pm.collectionVariables.get('emailA'));",
+                  "  pm.expect(body.role).to.eql('customer');",
                   "});",
-                  "pm.test(\"Password hash is not returned\", () => pm.expect(data).to.not.have.property('password'));"
+                  "pm.test(\"Password hash is not returned\", () => pm.expect(body).to.not.have.property('password'));"
                 ]
               }
             }
@@ -72,7 +72,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Response is JSON\", () => pm.response.to.have.header(\"Content-Type\", /application\\/json/));",
+                  "pm.test(\"Response is JSON\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
                   "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
                   "const a = pm.response.json().authentication;",
                   "pm.test(\"Token and basket id returned\", () => {",
@@ -157,9 +157,9 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Response is JSON\", () => pm.response.to.have.header(\"Content-Type\", /application\\/json/));",
+                  "pm.test(\"Response is JSON\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
                   "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
-                  "pm.test(\"Returns customer A\", () => pm.expect(pm.response.json().user.email).to.eql(pm.collectionVariables.get('emailA')));"
+                  "pm.test(\"Returns customer A\", () => pm.expect(pm.response.json().user.email).to.eql(pm.collectionVariables.get(\"emailA\")));"
                 ]
               }
             }
@@ -174,6 +174,10 @@
               {
                 "key": "Authorization",
                 "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Cookie",
+                "value": "token={{token}}"
               }
             ],
             "url": {
@@ -202,14 +206,14 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Response is JSON\", () => pm.response.to.have.header(\"Content-Type\", /application\\/json/));",
+                  "pm.test(\"Response is JSON\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
                   "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
-                  "const data = pm.response.json().data;",
-                  "pm.test(\"At least one result\", () => pm.expect(data.length).to.be.above(0));",
-                  "pm.test(\"Every product has id, name and price\", () => data.forEach(p => {",
+                  "const body = pm.response.json().data;",
+                  "pm.test(\"At least one result\", () => pm.expect(body.length).to.be.above(0));",
+                  "pm.test(\"Every product has id, name and price\", () => body.forEach(p => {",
                   "  pm.expect(p.id).to.be.a('number'); pm.expect(p.name).to.be.a('string'); pm.expect(p.price).to.be.a('number');",
                   "}));",
-                  "const apple = data.find(p => p.name === 'Apple Juice (1000ml)');",
+                  "const apple = body.find(p => p.name === 'Apple Juice (1000ml)');",
                   "pm.collectionVariables.set('appleId', apple.id);"
                 ]
               }
@@ -291,7 +295,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Response is JSON\", () => pm.response.to.have.header(\"Content-Type\", /application\\/json/));",
+                  "pm.test(\"Response is JSON\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
                   "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
                   "pm.test(\"Correct product\", () => pm.expect(pm.response.json().data.name).to.eql('Apple Juice (1000ml)'));"
                 ]
@@ -332,7 +336,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Response is JSON\", () => pm.response.to.have.header(\"Content-Type\", /application\\/json/));",
+                  "pm.test(\"Response is JSON\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
                   "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
                   "pm.test(\"Basket belongs to this basket id\", () => pm.expect(pm.response.json().data.id).to.eql(Number(pm.collectionVariables.get('bid'))));"
                 ]
@@ -372,7 +376,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"Response is JSON\", () => pm.response.to.have.header(\"Content-Type\", /application\\/json/));",
+                  "pm.test(\"Response is JSON\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));",
                   "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
                   "const d = pm.response.json().data;",
                   "pm.test(\"Quantity is 1\", () => pm.expect(d.quantity).to.eql(1));",
