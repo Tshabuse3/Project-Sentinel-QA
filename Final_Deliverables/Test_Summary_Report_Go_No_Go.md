@@ -162,7 +162,7 @@ Note: some web and mobile bugs show **Done** in Jira, but there is no fix or re-
 | 3 | Automated suite flaky rate < 1 % | 0.04 % over 20 CI runs | ✅ |
 | 4 | Performance NFRs met at required load | Met at the required 50 users; stress (200), spike and 1-hr soak now run — store saturates ~150 and soak errors climb to 6.65 % | ⚠️ Partly |
 | 5 | No High security findings; ASVS L1 sample passes | 3 High; ASVS 1 / 5 | ❌ |
-| 6 | All defects logged and traceable in Jira | 26 defects linked to TES-14 with evidence | ✅ |
+| 6 | All defects logged and traceable in Jira | 27 defects linked to TES-14 with evidence | ✅ |
 | 7 | Top-10 risks covered by tests | All mapped in D4.4 | ✅ |
 
 **4 of 7 criteria not fully met → NO-GO.**
