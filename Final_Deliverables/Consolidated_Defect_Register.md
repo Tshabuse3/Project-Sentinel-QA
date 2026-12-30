@@ -5,8 +5,8 @@ All defects found across every workstream, in one place. Each is logged in Jira 
 | System under test | OWASP Juice Shop v20.5.0 (web, API) · Sauce Labs My Demo App 2.3.0 (Android) |
 |---|---|
 | Environment | Local Docker (web/API) · Pixel 6 Android emulator (mobile) |
-| Total defects | **26** — 3 Critical, 7 High, 10 Medium, 6 Low |
-| Prepared by | Livhuwani Tshabuse · 25 Dec 2026 |
+| Total defects | **27** — 3 Critical, 8 High, 10 Medium, 6 Low |
+| Prepared by | Livhuwani Tshabuse · 25 Dec 2026 (updated 31 Dec 2026) |
 
 ## Summary by workstream and severity
 
@@ -15,9 +15,9 @@ All defects found across every workstream, in one place. Each is logged in Jira 
 | WS1 – Web (manual & exploratory) | 0 | 1 | 4 | 6 | 11 |
 | WS3 – API | 2 | 1 | 2 | 0 | 5 |
 | WS4 – Mobile | 1 | 2 | 0 | 0 | 3 |
-| WS5 – Performance | 0 | 0 | 2 | 0 | 2 |
+| WS5 – Performance | 0 | 1 | 2 | 0 | 3 |
 | WS6 – Security | 0 | 3 | 2 | 0 | 5 |
-| **Total** | **3** | **7** | **10** | **6** | **26** |
+| **Total** | **3** | **8** | **10** | **6** | **27** |
 
 > Some defects show **Done** in Jira, but none has fix or re-test evidence, so all are treated as **open** for the Go/No-Go decision.
 
@@ -57,14 +57,15 @@ All defects found across every workstream, in one place. Each is logged in Jira 
 | MOB-BUG-002 | TES-131 | Selecting the Green Backpack closes the app | High |
 | MOB-BUG-003 | TES-133 | Incorrect product navigation: previous product shown, or app closes | High |
 
-## WS5 – Performance (2)
+## WS5 – Performance (3)
 
 | # | Jira | Defect | Severity |
 |---|---|---|---|
 | DEF-PERF-01 | TES-369 | Withdrawn products can still be ordered | Medium |
 | DEF-PERF-02 | TES-370 | An order is placed with an empty basket | Medium |
+| DEF-PERF-03 | TES-1057 | Error rate climbs steadily under sustained load (soak): 0 → 6.65% over 1 hour — store degrades over time | High |
 
-*Also recorded as observations (not defects): OBS-PERF-01 (TES-372) and OBS-PERF-02 (TES-373) — see D7.2.*
+*Also recorded as observations (not defects): OBS-PERF-01 (TES-372), OBS-PERF-02 (TES-373), OBS-PERF-03 (TES-1058 — capacity ceiling ~100–150 users) and OBS-PERF-04 (TES-1059 — spike resilience) — see D7.2.*
 
 ## WS6 – Security (5)
 
