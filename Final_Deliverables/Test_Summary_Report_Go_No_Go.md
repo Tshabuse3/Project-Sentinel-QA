@@ -34,10 +34,10 @@ The client asked: *"Will it work? Will it hold up on launch day? Will it embarra
 | Question | Answer | Evidence |
 |---|---|---|
 | **Will it work?** | Mostly — the core journey (browse, search, basket, checkout) works and all 44 manual tests and the automated suites pass. But 27 defects exist: broken features (profile upload, blank pages), invalid basket quantities, and a mobile login that accepts a wrong password. | WS1–WS4, Jira TES-14 |
-| **Will it hold up on launch day?** | Unproven at real load. Fast at 50 users (browse/search p95 < 250 ms), but checkout slows run to run, and the client's forecast needs **200 users** plus spike and soak tests, which were not run. | WS5 / D7.2 |
+| **Will it hold up on launch day?** | Unproven at real load. Fast at 50 users (browse/search p95 < 250 ms), but checkout slows run to run, and the client's forecast needs **200 users**; stress, spike and soak tests have now been run — the store saturates at ~100–150 users, survives spikes, but a 1-hour soak shows errors climbing to 6.65%. | WS5 / D7.2 |
 | **Will it leak data / risk POPIA?** | Yes — the most serious finding. One customer can read another's basket, and any customer can list all users with their emails. Plus SQL injection in search and login, and a password hash inside the login token. | WS6 / D8.1, TES-353, 354, 382–384 |
 
-**What I would fix first:** (1) the data-access leaks TES-353 and TES-354; (2) the SQL injection TES-382 and TES-383; (3) the password in the token TES-384; then the mobile login, the invalid-order and basket bugs, and the 200-user performance tests. Fix these, re-run the test suites to prove the fixes, and the recommendation can move to GO.
+**What I would fix first:** (1) the data-access leaks TES-353 and TES-354; (2) the SQL injection TES-382 and TES-383; (3) the password in the token TES-384; then the mobile login, the invalid-order and basket bugs, and the soak degradation (TES-1057). Fix these, re-run the test suites to prove the fixes, and the recommendation can move to GO.
 
 ## 2. Scope and approach
 
@@ -51,7 +51,7 @@ The client asked: *"Will it work? Will it hold up on launch day? Will it embarra
 | **WS6** Security | Headers, errors, CORS, injection, tokens, authorisation | OWASP ZAP (baseline + 2 authenticated active scans), STRIDE, ASVS 4.0.3 L1 | D8.1 Security Test Report |
 | WS7 AI | – | Not taken (optional) | – |
 
-**Not in scope / not done:** JuiceBot / AI chat security, 200-user load, soak and spike tests, physical mobile devices, source-code review.
+**Not in scope / not done:** JuiceBot / AI chat security, a full 2-hour soak and the exact 20 → 400 spike profile, physical mobile devices, source-code review.
 
 All security, performance and attack testing ran **only against local instances**, as the brief requires.
 
@@ -128,9 +128,9 @@ Note: some web and mobile bugs show **Done** in Jira, but there is no fix or re-
 | NFR-01 Browse response time | p95 < 800 ms | p95 139–237 ms at 50 users | ✅ Met at 50 users |
 | NFR-02 Transaction response time | p95 < 1.5 s | Worst: place order p95 **880 ms**, rising run to run | ✅ Met, closest to limit |
 | NFR-02 Error rate | < 1 % | 1.29 % (start-up connection failures); 0 % for connected users | ⚠️ Not met as measured |
-| NFR-01/02 at **200 users** | as above | Not tested (brief set 50 users) | ❌ Not proven |
-| NFR-03 Soak 2 h | stable | Not tested | ❌ Not proven |
-| NFR-04 Spike 20 → 400 | recovers | Not tested | ❌ Not proven |
+| NFR-01/02 at **200 users** | as above | Stress-tested to 200: p95 ~5–6.7 s, 30 s timeouts | ❌ Not met (far above targets) |
+| NFR-03 Soak 2 h | stable | 1-hour soak run: error rate climbed 0 → 6.65 % (not stable); full 2 h still to run | ❌ Not met |
+| NFR-04 Spike 20 → 400 | recovers | Spike to 150 run: recovers in ~1 min, 0 errors; full 20 → 400 not run | ⚠️ Partially met |
 | Security baseline | no High vulnerabilities | 2 Critical (authorisation) + 3 High | ❌ Not met |
 | Cross-browser | Chrome, Firefox, Safari (WebKit), Edge | All 4 pass in CI | ✅ Met |
 | Mobile startup | – (baseline) | Cold start 1.03–1.33 s (emulator) | ℹ️ Baseline recorded |
@@ -160,7 +160,7 @@ Note: some web and mobile bugs show **Done** in Jira, but there is no fix or re-
 | 1 | No open Critical/High defects | 3 Critical + 8 High open (section 4.2) | ❌ |
 | 2 | ≥ 95 % of planned automated tests pass | Web 100 %, mobile 100 %, API 82 % (5 real defects) | ⚠️ Web/mobile yes, API no |
 | 3 | Automated suite flaky rate < 1 % | 0.04 % over 20 CI runs | ✅ |
-| 4 | Performance NFRs met at required load | Response times met at 50 users; error rate 1.29 %; 200 users not tested | ⚠️ Partly |
+| 4 | Performance NFRs met at required load | Met at the required 50 users; stress (200), spike and 1-hr soak now run — store saturates ~150 and soak errors climb to 6.65 % | ⚠️ Partly |
 | 5 | No High security findings; ASVS L1 sample passes | 3 High; ASVS 1 / 5 | ❌ |
 | 6 | All defects logged and traceable in Jira | 26 defects linked to TES-14 with evidence | ✅ |
 | 7 | Top-10 risks covered by tests | All mapped in D4.4 | ✅ |
@@ -174,7 +174,7 @@ Note: some web and mobile bugs show **Done** in Jira, but there is no fix or re-
 1. **Fix and re-test** TES-382, 383 (parameterised queries), TES-384 (minimal JWT, bcrypt/Argon2, force password reset), TES-353, 354 (ownership and role checks).
 2. Re-run `npm run test:api` – all 28 tests pass; re-run the ZAP API scan (`security/run-zap-api-scan.ps1`) – **no High alerts**.
 3. Fix TES-369/370 (server-side order validation) and TES-355/363/364 (basket validation, generic errors).
-4. Run JMeter at **200 users**, plus spike and soak tests, with p95 < 1.5 s and errors < 1 %.
+4. Fix the soak degradation (TES-1057); re-run a full 2-hour soak and the 20 → 400 spike, and scale to meet the 200-user target (currently saturates ~150), with p95 < 1.5 s and errors < 1 %.
 5. Fix and re-test mobile TES-103, 131, 133; re-run the mobile suite with tests added for these paths.
 6. Add CSP and disable `/ftp` listing (TES-385/386) – can follow shortly after go-live if 1–5 are done.
 
